@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -23,11 +24,34 @@ html {
   scroll-behavior: auto;
 }
 
+
+
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
   color: var(--text-dark);
-  background-color: var(--white);
+  background-color: #ffffff;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
 }
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("./assets/Mini_Marvels_bg.png");
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: 100% auto;
+
+  opacity: 0.15;
+}
+
+
 
 button,
 input,

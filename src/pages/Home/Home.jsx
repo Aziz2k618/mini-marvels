@@ -6,7 +6,7 @@ import { Pencil, Blocks } from "lucide-react";
 import CategoryCard from "../../components/CategoryCard/CategoryCard";
 import ProductCard from "../../components/ProductCard/ProductCard";
 
-import heroImage from "../../assets/hero-image.png";
+import heroImage from "../../assets/hero-image.jpeg";
 
 import stationeryImage from "../../assets/Stationary-image.jpg";
 import toysImage from "../../assets/toys-image.jpg";

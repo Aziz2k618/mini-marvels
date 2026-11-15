@@ -1,31 +1,35 @@
+
 import "./Shop.css";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import products from "../../data/products";
 import { useSearchParams } from "react-router-dom";
-import { FiGrid, FiEdit3, FiBox } from "react-icons/fi";
+import { FiGrid, FiEdit3, FiBookOpen } from "react-icons/fi";
 import EmptyState from "../../components/EmptyState/EmptyState";
-
 
 function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const activeCategory = searchParams.get("category") || "All";
   const searchQuery = searchParams.get("search") || "";
+
+  // Filter products by category and search query
   const filteredProducts = products.filter((product) => {
-  const matchesCategory =
-    activeCategory === "All" ||
-    product.category === activeCategory;
+    const matchesCategory =
+      activeCategory === "All" ||
+      product.category === activeCategory;
 
-  const matchesSearch =
-    !searchQuery ||
-    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.category.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      !searchQuery ||
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchQuery.toLowerCase());
 
-  return matchesCategory && matchesSearch;
+    return matchesCategory && matchesSearch;
   });
+
   return (
     <main className="shop">
 
+      {/* Shop Header */}
       <section className="shop-header">
         <span>OUR COLLECTION</span>
 
@@ -37,41 +41,47 @@ function Shop() {
 
         <p>
           {searchQuery
-            ? `Showing products matching your search.`
-            : "Explore our collection of creative stationery and playful toys made for little imaginations."}
+            ? "Showing products matching your search."
+            : "Explore our collection of creative stationery and supplies made for everyday imagination."}
         </p>
       </section>
 
       <section className="shop-products">
-      {!searchQuery && (
-        <div className="shop-filters">
-          <button
-            className={activeCategory === "All" ? "active" : ""}
-            onClick={() => setSearchParams({})}
-          >
-            <FiGrid />
-            <span>All</span>
-          </button>
 
-          <button
-            className={activeCategory === "Stationery" ? "active" : ""}
-            onClick={() => setSearchParams({ category: "Stationery" })}
-          >
-            <FiEdit3 />
-            <span>Stationery</span>
-          </button>
+        {/* Category Filters */}
+        {!searchQuery && (
+          <div className="shop-filters">
 
-          <button
-            className={activeCategory === "Toys" ? "active" : ""}
-            onClick={() => setSearchParams({ category: "Toys" })}
-          >
-            <FiBox />
-            <span>Toys</span>
-        </button>
-        </div>
-      )}
+            <button
+              className={activeCategory === "All" ? "active" : ""}
+              onClick={() => setSearchParams({})}
+            >
+              <FiGrid />
+              <span>All</span>
+            </button>
 
+            <button
+              className={activeCategory === "Arts & Crafts" ? "active" : ""}
+              onClick={() => setSearchParams({ category: "Arts & Crafts" })}
+            >
+              <FiEdit3 />
+              <span>Arts & Crafts</span>
+            </button>
+
+            <button
+              className={activeCategory === "Stationery" ? "active" : ""}
+              onClick={() => setSearchParams({ category: "Stationery" })}
+            >
+              <FiBookOpen />
+              <span>Stationery</span>
+            </button>
+
+          </div>
+        )}
+
+        {/* Product Grid */}
         <div className="shop-product-grid">
+
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <ProductCard
@@ -91,7 +101,8 @@ function Shop() {
               buttonLink="/shop"
             />
           )}
-      </div>
+
+        </div>
 
       </section>
 

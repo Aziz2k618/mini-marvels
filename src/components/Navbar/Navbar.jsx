@@ -1,35 +1,44 @@
+
 import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import products from "../../data/products";
 import { Search, Menu, X } from "lucide-react";
-
+import { FaWhatsapp } from "react-icons/fa";
 
 import "./Navbar.css";
 
 function Navbar() {
-  
   const location = useLocation();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const activeCategory = new URLSearchParams(location.search).get("category");
+
   const searchResults = products.filter((product) => {
-  const query = searchQuery.toLowerCase().trim();
+    const query = searchQuery.toLowerCase().trim();
 
-  if (!query) return false;
+    if (!query) return false;
 
-  return (
-    product.name.toLowerCase().includes(query) ||
-    product.category.toLowerCase().includes(query)
-  );
+    return (
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query)
+    );
   });
 
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
 
+  const closeSearch = () => {
+    setIsSearchOpen(false);
+    setSearchQuery("");
+  };
+
   return (
-    <header className="navbar">
+    <header className={`navbar ${isMenuOpen ? "menu-open" : ""}`}>
+
       <div className="navbar-container">
 
         {/* Logo */}
@@ -47,9 +56,7 @@ function Navbar() {
           <NavLink
             to="/"
             end
-            className={({ isActive }) =>
-              isActive ? "active" : ""
-            }
+            className={({ isActive }) => isActive ? "active" : ""}
             onClick={closeMenu}
           >
             Home
@@ -58,7 +65,9 @@ function Navbar() {
           <Link
             to="/shop"
             className={
-              location.pathname === "/shop" && location.search === ""
+              location.pathname === "/shop" &&
+              !activeCategory &&
+              !location.search.includes("search=")
                 ? "active"
                 : ""
             }
@@ -68,10 +77,23 @@ function Navbar() {
           </Link>
 
           <Link
+            to="/shop?category=Arts%20%26%20Crafts"
+            className={
+              location.pathname === "/shop" &&
+              activeCategory === "Arts & Crafts"
+                ? "active"
+                : ""
+            }
+            onClick={closeMenu}
+          >
+            Arts & Crafts
+          </Link>
+
+          <Link
             to="/shop?category=Stationery"
             className={
               location.pathname === "/shop" &&
-              location.search === "?category=Stationery"
+              activeCategory === "Stationery"
                 ? "active"
                 : ""
             }
@@ -80,23 +102,9 @@ function Navbar() {
             Stationery
           </Link>
 
-          <Link
-            to="/shop?category=Toys"
-            className={
-              location.pathname === "/shop" &&
-              location.search === "?category=Toys"
-                ? "active"
-                : ""
-            }
-            onClick={closeMenu}
-          >
-            Toys
-          </Link>
           <NavLink
             to="/about"
-            className={({ isActive }) =>
-              isActive ? "active" : ""
-            }
+            className={({ isActive }) => isActive ? "active" : ""}
             onClick={closeMenu}
           >
             About
@@ -104,15 +112,13 @@ function Navbar() {
 
           <NavLink
             to="/contact"
-            className={({ isActive }) =>
-              isActive ? "active" : ""
-            }
+            className={({ isActive }) => isActive ? "active" : ""}
             onClick={closeMenu}
           >
             Contact
           </NavLink>
 
-          {/* Mobile CTA */}
+          {/* Mobile WhatsApp CTA */}
           <a
             href="https://wa.me/"
             target="_blank"
@@ -120,18 +126,23 @@ function Navbar() {
             className="mobile-whatsapp-button"
             onClick={closeMenu}
           >
-            Shop on WhatsApp
+            <FaWhatsapp size={18} />
+            <span>Shop on WhatsApp</span>
           </a>
 
         </nav>
 
-        {/* Actions */}
+        {/* Navbar Actions */}
         <div className="navbar-actions">
 
           <button
             className="search-button"
-            onClick={() => setIsSearchOpen((previous) => !previous)}
-            aria-label="Search"
+            onClick={() => {
+              setIsSearchOpen((previous) => !previous);
+              setIsMenuOpen(false);
+            }}
+            aria-label="Search products"
+            aria-expanded={isSearchOpen}
           >
             <Search size={20} strokeWidth={2} />
           </button>
@@ -142,13 +153,18 @@ function Navbar() {
             rel="noreferrer"
             className="whatsapp-button"
           >
-            Shop on WhatsApp
+            <FaWhatsapp size={18} />
+            <span>Shop on WhatsApp</span>
           </a>
 
           <button
             className="menu-button"
-            onClick={() => setIsMenuOpen((previous) => !previous)}
+            onClick={() => {
+              setIsMenuOpen((previous) => !previous);
+              setIsSearchOpen(false);
+            }}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? (
               <X size={24} strokeWidth={2} />
@@ -160,10 +176,13 @@ function Navbar() {
         </div>
 
       </div>
+
+      {/* Search Panel */}
       {isSearchOpen && (
         <div className="search-panel">
 
           <div className="search-panel-inner">
+
             <input
               type="text"
               placeholder="Search products..."
@@ -174,63 +193,59 @@ function Navbar() {
 
             <button
               type="button"
-              onClick={() => setIsSearchOpen(false)}
+              onClick={closeSearch}
               aria-label="Close search"
             >
-              ✕
+              <X size={20} />
             </button>
+
           </div>
 
           {searchQuery.trim() && (
             <div className="search-results">
-             {searchResults.length > 0 ? (
-              <>
-                {searchResults.slice(0, 4).map((product) => (
-                  <Link
-                    key={product.id}
-                    to={product.link}
-                    className="search-result"
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      setSearchQuery("");
-                    }}
-                  >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                    />
 
-                    <div>
-                      <span>{product.category}</span>
-                      <h3>{product.name}</h3>
-                      <p>Rs. {product.price}</p>
-                    </div>
-                  </Link>
-                ))}
+              {searchResults.length > 0 ? (
+                <>
+                  {searchResults.slice(0, 4).map((product) => (
+                    <Link
+                      key={product.id}
+                      to={product.link}
+                      className="search-result"
+                      onClick={closeSearch}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                      />
 
-                {searchResults.length > 0 && (
+                      <div>
+                        <span>{product.category}</span>
+                        <h3>{product.name}</h3>
+                        <p>Rs. {product.price}</p>
+                      </div>
+                    </Link>
+                  ))}
+
                   <Link
-                    to={`/shop?search=${encodeURIComponent(searchQuery)}`}
+                    to={`/shop?search=${encodeURIComponent(searchQuery.trim())}`}
                     className="search-see-more"
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      setSearchQuery("");
-                    }}
+                    onClick={closeSearch}
                   >
                     See more results →
                   </Link>
-                )}
-              </>
-            ) : (
-              <p className="search-no-results">
-                No products found. Try another search.
-              </p>
-            )}
+                </>
+              ) : (
+                <p className="search-no-results">
+                  No products found. Try another search.
+                </p>
+              )}
+
             </div>
           )}
 
         </div>
       )}
+
     </header>
   );
 }
