@@ -1,13 +1,17 @@
+/* =========================
+   MINI MARVELS SHOP PAGE
+========================= */
+
 .shop {
   width: 100%;
+  min-width: 0;
 }
 
-/* Shop Header */
-
+/* SHOP HEADER */
 .shop-header {
   width: calc(100% - 40px);
   max-width: 1280px;
-  margin: 70px auto 50px;
+  margin: 70px auto 48px;
   text-align: center;
 }
 
@@ -21,9 +25,9 @@
 }
 
 .shop-header h1 {
-  margin-bottom: 16px;
+  margin: 0 0 16px;
   color: var(--navy);
-  font-size: clamp(40px, 5vw, 60px);
+  font-size: clamp(36px, 5vw, 60px);
   line-height: 1.1;
   font-weight: 800;
 }
@@ -36,72 +40,128 @@
   line-height: 1.7;
 }
 
-/* Products */
-
+/* SHOP CONTENT */
 .shop-products {
   width: calc(100% - 40px);
   max-width: 1280px;
+  min-width: 0;
   margin: 0 auto 100px;
 }
 
-/* Filters */
-
+/* CATEGORY FILTERS */
 .shop-filters {
   display: flex;
-  justify-content: left;
-  gap: 12px;
-  margin-bottom: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 30px;
 }
 
 .shop-filters button {
-  padding: 11px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 17px;
   border: 1px solid rgba(23, 50, 77, 0.12);
-  border-radius: 50px;
-  background-color: var(--white);
+  border-radius: 999px;
+  background: var(--white);
   color: var(--navy);
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.shop-filters button svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 
 .shop-filters button:hover {
   transform: translateY(-2px);
-  background-color: var(--cream);
+  border-color: rgba(83, 97, 61, 0.45);
+  background: #fff9e7;
 }
 
 .shop-filters button.active {
-  background-color: var(--teal);
-  color: var(--white);
   border-color: var(--teal);
+  background: var(--teal);
+  color: var(--white);
 }
 
-/* Product Grid */
+.shop-filters button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
 
+/*
+  LEFT-ALIGNED PRODUCT GRID
+  auto-fill keeps the card columns compact when the final row is incomplete.
+  Cards stay at a consistent width instead of stretching across the row.
+*/
 .shop-product-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 300px));
+  justify-content: start;
+  justify-items: stretch;
+  align-items: stretch;
+  gap: 22px 18px;
+  min-width: 0;
 }
 
-/* Responsive */
+.shop-product-grid > .mm-product-card {
+  width: 100%;
+  max-width: 300px;
+  min-width: 0;
+  justify-self: start;
+}
 
+.shop-empty-state {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLET / SMALL LAPTOP */
 @media (max-width: 1000px) {
+  .shop-header {
+    margin-top: 58px;
+  }
+
   .shop-product-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 280px));
+    gap: 19px 15px;
+  }
+
+  .shop-product-grid > .mm-product-card {
+    max-width: 280px;
   }
 }
 
-@media (max-width: 600px) {
+/* MOBILE: TWO COMPACT CARDS WHERE THEY FIT */
+@media (max-width: 680px) {
   .shop-header {
-    width: calc(100% - 24px);
-    margin: 50px auto 40px;
+    width: calc(100% - 28px);
+    margin: 46px auto 34px;
   }
 
   .shop-header h1 {
-    font-size: 40px;
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .shop-header p {
+    max-width: 460px;
+    font-size: 13px;
+    line-height: 1.6;
   }
 
   .shop-products {
@@ -110,116 +170,49 @@
   }
 
   .shop-filters {
-    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
     overflow-x: auto;
-    padding-bottom: 5px;
+    margin-bottom: 22px;
+    padding: 2px 1px 7px;
+    scrollbar-width: none;
+  }
+
+  .shop-filters::-webkit-scrollbar {
+    display: none;
   }
 
   .shop-filters button {
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 9px 14px;
+    font-size: 12px;
   }
 
   .shop-product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+    gap: 15px 11px;
+  }
+
+  .shop-product-grid > .mm-product-card {
+    max-width: 280px;
   }
 }
 
-.shop-empty-state {
-  grid-column: 1 / -1;
+/* VERY NARROW PHONES */
+@media (max-width: 340px) {
+  .shop-products {
+    width: calc(100% - 20px);
+  }
 
-  padding: 70px 20px;
-
-  text-align: center;
+  .shop-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 135px), 1fr));
+    gap: 12px 8px;
+  }
 }
 
-.shop-empty-state h2 {
-  margin: 0 0 10px;
-
-  color: var(--navy);
-
-  font-size: 28px;
-}
-
-.shop-empty-state p {
-  max-width: 500px;
-
-  margin: 0 auto 24px;
-
-  color: var(--text-muted);
-
-  line-height: 1.6;
-}
-
-.shop-empty-state button {
-  padding: 12px 20px;
-
-  border: none;
-  border-radius: 12px;
-
-  background-color: var(--teal);
-  color: var(--white);
-
-  font-size: 14px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.shop-empty-state button:hover {
-  transform: translateY(-2px);
-
-  box-shadow: 0 6px 16px rgba(23, 50, 77, 0.15);
-}
-
-.shop-filters {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-
-.shop-filters button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  padding: 11px 18px;
-
-  border: 1px solid rgba(23, 50, 77, 0.12);
-  border-radius: 14px;
-
-  background-color: var(--white);
-  color: var(--navy);
-
-  font-size: 14px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.shop-filters button svg {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-}
-
-.shop-filters button:hover {
-  transform: translateY(-2px);
-  border-color: var(--teal);
-}
-
-.shop-filters button.active {
-  background-color: var(--teal);
-  border-color: var(--teal);
-  color: var(--white);
+@media (prefers-reduced-motion: reduce) {
+  .shop-filters button {
+    transition: none;
+  }
 }

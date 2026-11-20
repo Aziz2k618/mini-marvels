@@ -1,166 +1,362 @@
-import "./Home.css";
 import { Link } from "react-router-dom";
 import products from "../../data/products";
-import { Pencil, Blocks } from "lucide-react";
 
-import CategoryCard from "../../components/CategoryCard/CategoryCard";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+  ShoppingBag,
+  Backpack,
+  CupSoda,
+  Palette,
+  PenLine,
+  BriefcaseBusiness,
+} from "lucide-react";
+
 import ProductCard from "../../components/ProductCard/ProductCard";
 
-import heroImage from "../../assets/hero-image.jpeg";
+// =========================
+// IMAGE IMPORTS
+// =========================
 
-import stationeryImage from "../../assets/Stationary-image.jpg";
-import toysImage from "../../assets/toys-image.jpg";
+import heroImage from "../../assets/Hero-image.jpeg";
 
+// Category images
+import bagImage from "../../assets/categories/Bag.jpeg";
+import pouchesImage from "../../assets/categories/Pouches.jpeg";
+import lunchboxesImage from "../../assets/categories/Lunchboxes&Bottles.jpeg";
+import artImage from "../../assets/categories/Art&Coloring.jpeg";
+import writingImage from "../../assets/categories/WritingEssentials.jpeg";
+import deskImage from "../../assets/categories/DeskAccessories.jpeg";
 
+// Promotional images
+import littleEssentialsImage from "../../assets/categories/LittleEssentials.jpeg";
+import newToDiscoverImage from "../../assets/categories/NewToDiscover.jpeg";
+
+import "./Home.css";
+
+// =========================
+// ANNOUNCEMENT MESSAGES
+// =========================
+
+const announcementMessages = [
+  "Discover little things that inspire big creativity.",
+  "Explore stationery essentials for every little moment.",
+  "Find something special at Mini Marvels.",
+];
+
+// =========================
+// COLLECTIONS
+// =========================
+
+const collections = [
+  {
+    title: "Bags",
+    description: "Everyday essentials for little adventures.",
+    icon: Backpack,
+    image: bagImage,
+  },
+  {
+    title: "Pouches",
+    description: "Keep little essentials neat and organized.",
+    icon: ShoppingBag,
+    image: pouchesImage,
+  },
+  {
+    title: "Lunchboxes & Bottles",
+    description: "Everyday companions for lunch and hydration.",
+    icon: CupSoda,
+    image: lunchboxesImage,
+  },
+  {
+    title: "Art & Coloring",
+    description: "Creative supplies for colorful ideas.",
+    icon: Palette,
+    image: artImage,
+  },
+  {
+    title: "Writing Essentials",
+    description: "Pens, pencils, notebooks, and more.",
+    icon: PenLine,
+    image: writingImage,
+  },
+  {
+    title: "Desk Accessories",
+    description: "Little essentials for a tidy creative space.",
+    icon: BriefcaseBusiness,
+    image: deskImage,
+  },
+];
+
+// =========================
+// HOME COMPONENT
+// =========================
 
 function Home() {
+  const trendingProducts = products.slice(0, 3);
+  const popularProducts = products.slice(0, 12);
+
   return (
     <main className="home">
+      {/* ANNOUNCEMENT BAR */}
+      <div className="announcement-bar">
+        <div className="announcement-track">
+          {Array.from({ length: 5 }, (_, copy) => (
+            <div
+              className="announcement-group"
+              key={copy}
+              aria-hidden={copy !== 0}
+            >
+              {announcementMessages.map((message, index) => (
+                <span className="announcement-message" key={index}>
+                  <Sparkles size={14} />
+                  {message}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* HERO */}
       <section
         className="hero"
-        style={{ backgroundImage: `url(${heroImage})` }}
+        style={{ backgroundImage: `url("${heroImage}")` }}
       >
-        <div className="hero-overlay"></div>
+        <div className="hero-overlay" />
 
         <div className="hero-content">
           <span className="hero-label">WELCOME TO MINI MARVELS</span>
 
           <h1>
-            Everything Kids Love,
-            <span> All in One Place.</span>
+            Little Things.
+            <span> Big Creativity.</span>
           </h1>
 
           <p>
-            Fun toys, creative stationery, and little essentials made for big
-            imaginations.
+            From everyday essentials to creative supplies,
+            discover stationery that makes every little
+            moment more special.
           </p>
 
           <div className="hero-buttons">
             <Link to="/shop" className="hero-button primary">
-            Shop Now
+              Shop Now <ArrowRight size={17} />
             </Link>
 
-            <Link
-            to="/shop?category=Toys"
-            className="hero-button secondary"
-            >
-            Explore Toys
+            <a href="#collections" className="hero-button secondary">
+              Explore Collections
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* TRENDING PRODUCTS */}
+      {trendingProducts.length > 0 && (
+        <section className="trending-strip" aria-label="Trending products">
+          <div className="trending-label">
+            <span className="trending-dot" />
+            <span>TRENDING</span>
+          </div>
+
+          <div className="trending-items">
+            {trendingProducts.map((product) => (
+              <Link
+                to={product.link}
+                className="trending-item"
+                key={product.id}
+                aria-label={`View ${product.name}`}
+                title={product.name}
+              >
+                <img
+                  className="trending-thumb"
+                  src={product.image}
+                  alt=""
+                  loading="lazy"
+                  draggable="false"
+                />
+                <span className="trending-name">{product.name}</span>
+                <ArrowUpRight className="trending-arrow" size={14} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* COLLECTIONS */}
+      <section className="collections-section" id="collections">
+        <div className="section-heading">
+          <span>EXPLORE OUR COLLECTIONS</span>
+          <h2>
+            Find Your <em>Favorites.</em>
+          </h2>
+          <p>
+            Explore creative supplies and everyday stationery
+            essentials for every little moment.
+          </p>
+        </div>
+
+        <div className="collection-grid">
+          {collections.map((collection) => {
+            const Icon = collection.icon;
+
+            return (
+              <Link
+                to="/shop"
+                className="collection-card"
+                key={collection.title}
+                style={{
+                  "--collection-image": `url("${collection.image}")`,
+                }}
+              >
+                <div className="collection-card-top">
+                  <span className="collection-icon">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </span>
+                </div>
+
+                <div className="collection-card-bottom">
+                  <div className="collection-card-copy">
+                    <h3>{collection.title}</h3>
+                    <p>{collection.description}</p>
+                  </div>
+
+                  <span className="collection-arrow" aria-hidden="true">
+                    <ArrowUpRight size={18} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* POPULAR PICKS */}
+      <section className="products-section">
+        <div className="section-heading">
+          <span>HANDPICKED FOR YOU</span>
+          <h2>
+            Popular <em>Picks.</em>
+          </h2>
+          <p>Some little favorites worth adding to your collection.</p>
+        </div>
+
+        <div className="product-grid">
+          {popularProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              name={product.name}
+              price={product.price}
+              category={product.category}
+              image={product.image}
+              hoverImage={product.hoverImage}
+              link={product.link}
+            />
+          ))}
+        </div>
+
+        <div className="view-all-products">
+          <Link to="/shop">
+            View All Products <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+
+      {/* NEW ARRIVALS AND SPECIAL OFFERS */}
+      <section className="promo-grid">
+        <div
+          className="promo-card new-arrivals"
+          style={{ "--promo-image": `url("${littleEssentialsImage}")` }}
+        >
+          <div className="promo-card-content">
+            <div className="promo-icon">
+              <Sparkles size={22} />
+            </div>
+
+            <span>FRESH FINDS</span>
+            <h2>Something New to Discover.</h2>
+            <p>
+              Explore our collection and find your next
+              stationery favorite.
+            </p>
+
+            <Link to="/shop">
+              Explore Shop <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+
+        <div
+          className="promo-card special-offers"
+          style={{ "--promo-image": `url("${newToDiscoverImage}")` }}
+        >
+          <div className="promo-card-content">
+            <div className="promo-icon">
+              <ShoppingBag size={22} />
+            </div>
+
+            <span>MADE FOR EVERYDAY</span>
+            <h2>Little Essentials. Big Smiles.</h2>
+            <p>
+              Discover useful and creative essentials
+              for everyday moments.
+            </p>
+
+            <Link to="/shop">
+              Browse Collection <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="categories">
-        <div className="section-heading">
-          <span>EXPLORE OUR COLLECTION</span>
-          <h2>Pick Your Favorite</h2>
-          <p>
-            From creative stationery to playful toys, find something
-            special for every little imagination.
-          </p>
-        </div>
-
-        <div className="category-grid">
-          <CategoryCard
-            title="Stationery"
-            description="Creative supplies for drawing, writing, learning, and making."
-            image={stationeryImage}
-            link="/shop?category=Stationery"
-            icon={Pencil}
-          />
-
-          <CategoryCard
-            title="Toys"
-            description="Fun and engaging toys made for play, discovery, and imagination."
-            image={toysImage}
-            link="/shop?category=Toys"
-            icon={Blocks}
-          />
-        </div>
-      </section>
-
-      <section className="products-section">
-        <div className="section-heading">
-          <span>OUR FAVORITES</span>
-          <h2>Little Favorites</h2>
-          <p>
-            A few things kids love for learning, creating, and playing.
-          </p>
-        </div>
-
-        <div className="product-grid">
-        {products.slice(0, 4).map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            price={product.price}
-            category={product.category}
-            image={product.image}
-            link={product.link}
-        />
-      ))}
-</div>
-        <div className="view-all-products">
-          <Link to="/shop">View All Products →</Link>
-        </div>
-      </section>
-
+      {/* ABOUT MINI MARVELS */}
       <section className="brand-section">
         <div className="brand-content">
-          <span>WHY MINI MARVELS</span>
+          <span>MORE THAN JUST STATIONERY</span>
 
-          <h2>Made for Little Moments.</h2>
+          <h2>
+            Made for Little <em>Moments.</em>
+          </h2>
 
           <p>
-            From the first sketch to hours of imaginative play, Mini Marvels
-            brings together things that make everyday moments more creative,
-            playful, and memorable.
+            At Mini Marvels, we believe the little things
+            can inspire big ideas. From creative supplies
+            to everyday essentials, we bring together
+            stationery that makes ordinary moments
+            a little more special.
           </p>
 
-          <a href="/about" className="brand-button">
-            Discover Our Story →
-          </a>
+          <Link to="/about" className="brand-button">
+            Discover Our Story <ArrowRight size={16} />
+          </Link>
         </div>
 
         <div className="brand-highlights">
           <div className="highlight-card">
             <span>01</span>
-            <h3>Creative</h3>
-            <p>Supplies that encourage kids to create and explore.</p>
+            <div>
+              <h3>Creative Finds</h3>
+              <p>Supplies that encourage imagination and creativity.</p>
+            </div>
           </div>
 
           <div className="highlight-card">
             <span>02</span>
-            <h3>Playful</h3>
-            <p>Toys that turn everyday play into little adventures.</p>
+            <div>
+              <h3>Everyday Essentials</h3>
+              <p>Useful little things for school and everyday life.</p>
+            </div>
           </div>
 
           <div className="highlight-card">
             <span>03</span>
-            <h3>For Kids</h3>
-            <p>Fun finds selected with curious young minds in mind.</p>
+            <div>
+              <h3>Made for Little Moments</h3>
+              <p>Thoughtful finds for creative everyday experiences.</p>
+            </div>
           </div>
         </div>
       </section>
-
-      <section className="final-cta">
-        <div className="final-cta-content">
-          <span>READY TO EXPLORE?</span>
-
-          <h2>Find Something They'll Love.</h2>
-
-          <p>
-            Discover creative stationery and playful toys made for little
-            imaginations.
-          </p>
-
-          <a href="/shop" className="final-cta-button">
-            Shop Everything →
-          </a>
-        </div>
-      </section>
-
-
     </main>
   );
 }
