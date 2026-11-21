@@ -247,6 +247,10 @@ function Home() {
               key={product.id}
               name={product.name}
               price={product.price}
+              regularPrice={product.regularPrice}
+              salePrice={product.salePrice}
+              saleStart={product.saleStart}
+              saleEnd={product.saleEnd}
               category={product.category}
               image={product.image}
               hoverImage={product.hoverImage}

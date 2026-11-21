@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { getProductPricing } from "../../utils/productPricing";
 import "./ProductCard.css";
 
 function formatPrice(price) {
@@ -10,7 +11,6 @@ function formatPrice(price) {
   }
 
   const value = String(price).trim();
-
   if (/^rs\.?\s*/i.test(value)) return value;
 
   if (/^\d/.test(value)) {
@@ -27,19 +27,33 @@ function formatPrice(price) {
 function ProductCard({
   name,
   price,
+  regularPrice,
+  salePrice,
+  saleStart,
+  saleEnd,
   image,
   hoverImage,
   secondaryImage,
   images,
   link = "/shop",
 }) {
-  // Accept alternate product photos from any of the supported data fields.
   const alternateImage = hoverImage || secondaryImage || images?.[1];
-  const formattedPrice = formatPrice(price);
+  const pricing = getProductPricing({
+    price,
+    regularPrice,
+    salePrice,
+    saleStart,
+    saleEnd,
+  });
+
+  const formattedCurrentPrice = formatPrice(pricing.currentPrice);
+  const formattedRegularPrice = pricing.isOnSale
+    ? formatPrice(pricing.regularPrice)
+    : "";
 
   return (
     <article
-      className={`mm-product-card${alternateImage ? " has-alternate-image" : ""}`}
+      className={`mm-product-card${alternateImage ? " has-alternate-image" : ""}${pricing.isOnSale ? " is-on-sale" : ""}`}
     >
       <Link
         to={link}
@@ -69,6 +83,11 @@ function ProductCard({
           />
         )}
 
+        {pricing.isOnSale && (
+          <span className="mm-product-card__sale-badge">
+            SALE · {pricing.discountPercent}% OFF
+          </span>
+        )}
       </Link>
 
       <div className="mm-product-card__body">
@@ -77,9 +96,19 @@ function ProductCard({
         </h3>
 
         <div className="mm-product-card__bottom">
-          {formattedPrice && (
-            <span className="mm-product-card__price">{formattedPrice}</span>
-          )}
+          <div className={`mm-product-card__pricing${pricing.isOnSale ? " is-on-sale" : ""}`}>
+            {formattedCurrentPrice && (
+              <span className="mm-product-card__price">
+                {formattedCurrentPrice}
+              </span>
+            )}
+
+            {pricing.isOnSale && formattedRegularPrice && (
+              <del className="mm-product-card__regular-price">
+                {formattedRegularPrice}
+              </del>
+            )}
+          </div>
 
           <Link className="mm-product-card__details" to={link}>
             <span>Explore</span>
