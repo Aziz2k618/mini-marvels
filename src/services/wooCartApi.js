@@ -7,7 +7,7 @@ function getCartApiUrl() {
   const storeUrl = import.meta.env.VITE_WOOCOMMERCE_URL?.trim();
   if (!storeUrl) return null;
   if (import.meta.env.DEV) return `/woo-store-api${CART_PATH}`;
-  return `${storeUrl.replace(/\\/$/, "")}${CART_PATH}`;
+  return `${storeUrl.replace(/\/$/, "")}${CART_PATH}`;
 }
 
 function readCartToken() {
