@@ -1,178 +1,119 @@
 import { useState } from "react";
+import { Mail, Phone, MessageCircle, Send } from "lucide-react";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import storeDetails from "../../data/storeDetails";
+import useMmScrollParallax from "../../hooks/useMmScrollParallax";
 import "./Contact.css";
-import { FaWhatsapp } from "react-icons/fa";
-import { FiMail, FiInstagram, FiSend } from "react-icons/fi";
 
 function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const canvasRef = useMmScrollParallax();
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  function handleChange(e) {
-    const { id, value } = e.target;
-
-    setFormData((previousData) => ({
-      ...previousData,
-      [id]: value,
-    }));
+  function handleChange(event) {
+    const { id, value } = event.target;
+    setFormData((previous) => ({ ...previous, [id]: value }));
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-
+  function handleSubmit(event) {
+    event.preventDefault();
     setIsSubmitting(true);
     setIsSubmitted(false);
 
-    // Temporary frontend-only submission
-    setTimeout(() => {
+    // Frontend-only confirmation until a real contact form endpoint is connected.
+    window.setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-    }, 1000);
+      setFormData({ name: "", email: "", message: "" });
+    }, 500);
   }
 
   return (
-    <main className="contact">
-      <section className="contact-header">
+    <main className="contact mm-live-canvas" ref={canvasRef}>
+      <div className="mm-content-layer">
+      <section className="contact-header" data-reveal="left">
         <span>GET IN TOUCH</span>
-
         <h1>We'd love to hear from you.</h1>
-
-        <p>
-          Have a question about a product, an order, or Mini Marvels?
-          Send us a message and we'll be happy to help.
-        </p>
+        <p>Questions about a product? We'd be glad to help.</p>
       </section>
 
-      <section className="contact-content">
+      <section className="contact-content" data-reveal>
         <div className="contact-info">
           <span>CONTACT US</span>
-
           <h2>Let's talk.</h2>
-
-          <p>
-            Whether you need help choosing a product or simply want to
-            say hello, we're always happy to hear from you.
-          </p>
+          <p>For product questions and general enquiries.</p>
 
           <div className="contact-details">
+            <div className="contact-detail">
+              <div className="contact-detail-icon"><Phone /></div>
+              <div className="contact-detail-content">
+                <h3>Phone</h3>
+                <span className="contact-detail-placeholder">{storeDetails.phoneDisplay} · Demo number</span>
+              </div>
+            </div>
 
             <div className="contact-detail">
-              <div className="contact-detail-icon whatsapp-icon">
-                <FaWhatsapp />
-              </div>
-
+              <div className="contact-detail-icon whatsapp-icon"><MessageCircle /></div>
               <div className="contact-detail-content">
                 <h3>WhatsApp</h3>
-                <p>Chat with us about products and orders.</p>
-
-                <a
-                  href="https://wa.me/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Message us
-                </a>
+                <span className="contact-detail-placeholder">{storeDetails.whatsappDisplay} · Demo number</span>
               </div>
-            </div>
             </div>
 
             <div className="contact-detail">
-              <div className="contact-detail-icon">
-                <FiMail />
-              </div>
-
+              <div className="contact-detail-icon"><Mail /></div>
               <div className="contact-detail-content">
                 <h3>Email</h3>
-                <p>Send us your questions or enquiries.</p>
-
-                <a href="mailto:hello@minimarvels.com">
-                  hello@minimarvels.com
-                </a>
+                <span className="contact-detail-placeholder">{storeDetails.emailDisplay} · Demo address</span>
               </div>
             </div>
 
             <div className="contact-detail">
-              <div className="contact-detail-icon">
-                <FiInstagram />
-              </div>
-
+              <div className="contact-detail-icon"><FaFacebookF /></div>
               <div className="contact-detail-content">
-                <h3>Instagram</h3>
-                <p>Follow Mini Marvels for updates and inspiration.</p>
-
-                <a href="#" target="_blank" rel="noreferrer">
-                  @minimarvels
-                </a>
+                <h3>Facebook</h3>
+                <span className="contact-detail-placeholder">Page link to be added</span>
               </div>
             </div>
 
+            <div className="contact-detail">
+              <div className="contact-detail-icon"><FaInstagram /></div>
+              <div className="contact-detail-content">
+                <h3>Instagram</h3>
+                <span className="contact-detail-placeholder">Page link to be added</span>
+              </div>
+            </div>
           </div>
+        </div>
 
         <div className="contact-form-wrapper">
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label htmlFor="name">Name</label>
-
-              <input
-                id="name"
-                type="text"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
+              <input id="name" type="text" placeholder="Your name" value={formData.name} onChange={handleChange} required />
             </div>
-
             <div className="form-group">
               <label htmlFor="email">Email</label>
-
-              <input
-                id="email"
-                type="email"
-                placeholder="Your email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
+              <input id="email" type="email" placeholder="Your email" value={formData.email} onChange={handleChange} required />
             </div>
-
             <div className="form-group">
               <label htmlFor="message">Message</label>
-
-              <textarea
-                id="message"
-                rows="6"
-                placeholder="How can we help?"
-                value={formData.message}
-                onChange={handleChange}
-                required
-              />
+              <textarea id="message" rows="6" placeholder="How can we help?" value={formData.message} onChange={handleChange} required />
             </div>
-
             <button type="submit" disabled={isSubmitting}>
-              <FiSend />
+              <Send />
               <span>{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
             </button>
-
             {isSubmitted && (
               <p className="form-success">
-                Thanks! Your message has been received.
+                Demo form submitted. Connect a contact-form service before launch to deliver messages to the store.
               </p>
             )}
           </form>
         </div>
       </section>
+      </div>
     </main>
   );
 }

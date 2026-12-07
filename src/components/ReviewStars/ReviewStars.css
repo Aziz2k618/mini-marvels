@@ -1,0 +1,12 @@
+.mm-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #d8d3c5;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mm-review-stars svg.is-filled {
+  color: #e2b83f;
+}

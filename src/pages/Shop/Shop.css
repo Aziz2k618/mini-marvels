@@ -1,3 +1,4 @@
+
 /* =========================
    MINI MARVELS - SHOP PAGE
 ========================= */
@@ -33,6 +34,7 @@
 }
 
 .shop-header p {
+  width: 100%;
   max-width: 620px;
   margin: 0 auto;
   color: var(--text-muted, #63717c);
@@ -401,8 +403,36 @@
 }
 
 @media (max-width: 760px) {
+  /* SHOP INTRO - MOBILE WIDTH FIX */
   .shop-header {
-    margin: 48px auto 32px;
+    display: block;
+    width: calc(100% - 28px);
+    max-width: none;
+    box-sizing: border-box;
+    margin: 38px auto 28px;
+    text-align: left;
+  }
+
+  .shop-header > span {
+    display: inline-block;
+  }
+
+  .shop-header h1 {
+    width: 100%;
+    max-width: none;
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+
+  .shop-header p {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .shop-products {
@@ -661,7 +691,6 @@
   }
 }
 
-
 /* Disabled collection shortcut (for example, when no products are on sale). */
 .shop-highlight-option:disabled {
   opacity: 0.48;
@@ -673,4 +702,18 @@
   background: #fffefa;
   color: #596675;
   transform: none;
+}
+
+/* Keep the category list visually clean; retain separators for other filter groups. */
+.shop-category-filter-section {
+  padding-bottom: 8px;
+  border-bottom: 0;
+}
+
+.shop-category-filter-section .shop-category-option {
+  border: 0;
+  border-bottom: 0;
+  box-shadow: none;
+  background-image: none;
+  text-decoration: none;
 }

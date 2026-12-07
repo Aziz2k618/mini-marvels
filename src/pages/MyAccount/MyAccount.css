@@ -1,0 +1,11 @@
+.my-account-page { display: grid; min-height: 58vh; place-items: center; width: min(900px, calc(100% - 36px)); margin: 0 auto; padding: 55px 0 80px; }
+.my-account-card { width: min(100%, 650px); padding: clamp(25px,5vw,48px); border: 1px solid rgba(23,50,77,.08); border-radius: 24px; background: #fffdf8; box-shadow: 0 12px 35px rgba(23,50,77,.05); text-align: center; }
+.my-account-icon { display: grid; width: 58px; height: 58px; margin: 0 auto 16px; place-items: center; border-radius: 18px; background: #fff1c5; color: #53613d; }
+.my-account-eyebrow { color: #72917b; font-size: 10px; font-weight: 850; letter-spacing: 1.2px; }
+.my-account-card h1 { margin: 9px 0 12px; color: var(--navy); font-size: clamp(30px,5vw,43px); }
+.my-account-card h1 em { color: #71917a; font-style: normal; }
+.my-account-card > p { max-width: 520px; margin: 0 auto; color: var(--text-muted); font-size: 13px; line-height: 1.8; }
+.my-account-features { display: grid; gap: 12px; margin: 25px auto; padding: 18px; border-radius: 14px; background: #f6f4e9; text-align: left; }
+.my-account-features div { display: flex; align-items: center; gap: 10px; color: #5e7464; font-size: 11px; font-weight: 700; }
+.my-account-note { padding-top: 15px; border-top: 1px solid rgba(23,50,77,.08); font-size: 11px !important; }
+.my-account-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; min-height: 42px; padding: 0 16px; border-radius: 10px; background: #315c42; color: #fff; font-size: 11px; font-weight: 800; text-decoration: none; }

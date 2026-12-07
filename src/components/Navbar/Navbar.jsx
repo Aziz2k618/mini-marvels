@@ -1,14 +1,16 @@
 
 import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import products from "../../data/products";
-import { Search, Menu, X } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { Search, Menu, X, ShoppingBag } from "lucide-react";
+import { useCart } from "../../context/CartContext";
+import { useProducts } from "../../context/ProductContext";
 
 import "./Navbar.css";
 
 function Navbar() {
   const location = useLocation();
+  const { cartCount } = useCart();
+  const { products } = useProducts();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -77,23 +79,23 @@ function Navbar() {
           </Link>
 
           <Link
-            to="/shop?category=Arts%20%26%20Crafts"
+            to="/shop?category=Art%20%26%20Coloring"
             className={
               location.pathname === "/shop" &&
-              activeCategory === "Arts & Crafts"
+              activeCategory === "Art & Coloring"
                 ? "active"
                 : ""
             }
             onClick={closeMenu}
           >
-            Arts & Crafts
+            Art & Coloring
           </Link>
 
           <Link
             to="/shop?category=Stationery"
             className={
               location.pathname === "/shop" &&
-              activeCategory === "Stationery"
+              (activeCategory === "Stationery" || activeCategory === "Writing Essentials")
                 ? "active"
                 : ""
             }
@@ -118,17 +120,15 @@ function Navbar() {
             Contact
           </NavLink>
 
-          {/* Mobile WhatsApp CTA */}
-          <a
-            href="https://wa.me/"
-            target="_blank"
-            rel="noreferrer"
+          {/* Contact details will be connected after the client's business number is confirmed. */}
+          <Link
+            to="/contact"
             className="mobile-whatsapp-button"
             onClick={closeMenu}
           >
-            <FaWhatsapp size={18} />
-            <span>Shop on WhatsApp</span>
-          </a>
+            <ShoppingBag size={18} />
+            <span>Contact Mini Marvels</span>
+          </Link>
 
         </nav>
 
@@ -147,15 +147,14 @@ function Navbar() {
             <Search size={20} strokeWidth={2} />
           </button>
 
-          <a
-            href="https://wa.me/"
-            target="_blank"
-            rel="noreferrer"
-            className="whatsapp-button"
-          >
-            <FaWhatsapp size={18} />
-            <span>Shop on WhatsApp</span>
-          </a>
+          <Link to="/cart" className="navbar-cart-button" aria-label={`Shopping bag, ${cartCount} items`}>
+            <ShoppingBag size={19} />
+            {cartCount > 0 && <span className="navbar-cart-count">{cartCount > 99 ? "99+" : cartCount}</span>}
+          </Link>
+
+          <Link to="/contact" className="whatsapp-button">
+            <span>Contact Us</span>
+          </Link>
 
           <button
             className="menu-button"

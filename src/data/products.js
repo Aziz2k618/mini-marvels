@@ -14,8 +14,8 @@ const products = [
     image: P1,
     hoverImage: null,
     link: "/product/color-pencil-set",
-    description:
-      "A colorful set of smooth and vibrant pencils, perfect for drawing, coloring, and creative activities.",
+    description:"A colorful set of smooth and vibrant pencils, perfect for drawing, coloring, and creative activities.A colorful set of smooth and vibrant pencils, perfect for drawing, coloring, and creative activitiesA colorful set of smooth and vibrant pencils, perfect for drawing, coloring, and creative activitiesA colorful set of smooth and vibrant pencils, perfect for drawing, coloring, and creative activities",
+    
 
     // Fill these fields only with confirmed product information.
     stockStatus: null, // "in-stock" or "out-of-stock"

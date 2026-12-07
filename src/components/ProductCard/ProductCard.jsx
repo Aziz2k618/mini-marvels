@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { getProductPricing } from "../../utils/productPricing";
+import { getProductReviewSummary } from "../../utils/reviewUtils";
+import ReviewStars from "../ReviewStars/ReviewStars";
 import "./ProductCard.css";
 
 function formatPrice(price) {
@@ -35,6 +37,8 @@ function ProductCard({
   hoverImage,
   secondaryImage,
   images,
+  productId,
+  totalSold,
   link = "/shop",
 }) {
   const alternateImage = hoverImage || secondaryImage || images?.[1];
@@ -50,6 +54,11 @@ function ProductCard({
   const formattedRegularPrice = pricing.isOnSale
     ? formatPrice(pricing.regularPrice)
     : "";
+  const reviewSummary = productId != null
+    ? getProductReviewSummary(productId)
+    : { count: 0, average: 0 };
+  const soldCount = Number(totalSold);
+  const showSoldBadge = Number.isFinite(soldCount) && soldCount >= 25;
 
   return (
     <article
@@ -88,12 +97,25 @@ function ProductCard({
             SALE · {pricing.discountPercent}% OFF
           </span>
         )}
+        {showSoldBadge && (
+          <span className="mm-product-card__sold-badge">
+            {soldCount.toLocaleString("en-PK")} sold
+          </span>
+        )}
       </Link>
 
       <div className="mm-product-card__body">
         <h3 className="mm-product-card__name">
           <Link to={link}>{name}</Link>
         </h3>
+
+        {reviewSummary.count > 0 && (
+          <div className="mm-product-card__review-summary" aria-label={`${reviewSummary.average} out of 5 stars from ${reviewSummary.count} reviews`}>
+            <ReviewStars rating={reviewSummary.average} size={12} />
+            <span>{reviewSummary.average.toFixed(1)}</span>
+            <small>({reviewSummary.count})</small>
+          </div>
+        )}
 
         <div className="mm-product-card__bottom">
           <div className={`mm-product-card__pricing${pricing.isOnSale ? " is-on-sale" : ""}`}>

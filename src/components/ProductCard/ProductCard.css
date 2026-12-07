@@ -337,3 +337,54 @@
     font-size: 9px;
   }
 }
+
+
+/* Social proof: only shown when verified product data exists. */
+.mm-product-card__sold-badge {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 999px;
+  background: rgba(49, 92, 66, 0.94);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(23, 50, 77, 0.13);
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.mm-product-card__review-summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 15px;
+  margin: -2px 0 5px;
+  color: #53613d;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.mm-product-card__review-summary small {
+  color: #899087;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .mm-product-card__sold-badge {
+    top: 8px;
+    right: 8px;
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+
+  .mm-product-card__review-summary {
+    gap: 4px;
+    font-size: 9px;
+  }
+}

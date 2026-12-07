@@ -18,9 +18,10 @@ import {
 
 import "./Shop.css";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import products from "../../data/products";
 import EmptyState from "../../components/EmptyState/EmptyState";
 import { getProductPricing } from "../../utils/productPricing";
+import { useProducts } from "../../context/ProductContext";
+import useMmScrollParallax from "../../hooks/useMmScrollParallax";
 
 // Sidebar labels map to the canonical category values stored in products.js.
 // "Stationery" intentionally maps to "Writing Essentials".
@@ -53,6 +54,8 @@ function getProductCategory(product) {
 }
 
 function Shop() {
+  const { products } = useProducts();
+  const canvasRef = useMmScrollParallax();
   const [searchParams, setSearchParams] = useSearchParams();
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -74,6 +77,14 @@ function Shop() {
       ? normalizedRequestedCategory
       : "All";
 
+  // Keep the shopper-facing label while retaining the internal category alias.
+  const activeCategoryLabel =
+    activeCategory === "All"
+      ? "Shop Everything"
+      : requestedCategory === "Stationery"
+        ? "Stationery"
+        : activeCategory;
+
   const categoryCounts = useMemo(
     () =>
       categories.reduce((counts, category) => {
@@ -82,7 +93,7 @@ function Shop() {
         ).length;
         return counts;
       }, {}),
-    []
+    [products]
   );
 
   // Color options are generated from actual product metadata. No colors are
@@ -98,7 +109,7 @@ function Shop() {
     });
 
     return counts;
-  }, []);
+  }, [products]);
 
   const colorOptions = Object.keys(colorCounts).sort((a, b) =>
     a.localeCompare(b)
@@ -115,7 +126,7 @@ function Shop() {
         (product) => !["in-stock", "out-of-stock"].includes(product.stockStatus)
       ).length,
     }),
-    []
+    [products]
   );
 
   // Collection counts follow the currently selected category. This keeps the
@@ -140,7 +151,7 @@ function Shop() {
         (product) => getProductPricing(product).isOnSale
       ).length,
     };
-  }, [activeCategory]);
+  }, [activeCategory, products]);
 
   const updateSearchParam = (key, value) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -156,7 +167,12 @@ function Shop() {
     const nextParams = new URLSearchParams(searchParams);
 
     if (categoryValue === "All") nextParams.delete("category");
-    else nextParams.set("category", categoryValue);
+    else {
+      const selectedCategory = categories.find(
+        (category) => category.value === categoryValue
+      );
+      nextParams.set("category", selectedCategory?.label || categoryValue);
+    }
 
     // If the active collection has no products in the newly selected
     // category, clear that collection shortcut instead of leaving the shopper
@@ -298,6 +314,7 @@ function Shop() {
     selectedColors,
     collectionFilter,
     sortBy,
+    products,
   ]);
 
   const hasActiveFilters =
@@ -311,21 +328,24 @@ function Shop() {
   const stockMetadataAvailable = inventoryCounts.inStock + inventoryCounts.outOfStock > 0;
 
   return (
-    <main className="shop">
-      <section className="shop-header">
+    <main className="shop mm-live-canvas" ref={canvasRef}>
+      <div className="mm-content-layer">
+      <section className="shop-header" data-reveal="left">
         <span>OUR COLLECTION</span>
         <h1>
-          {searchQuery ? `Search results for "${searchQuery}"` : "Shop Everything"}
+          {searchQuery ? `Search results for "${searchQuery}"` : activeCategoryLabel}
         </h1>
         <p>
           {searchQuery
-            ? "Explore the products that match your search."
-            : "Find creative supplies and everyday stationery essentials for every little moment."}
+            ? "Products matching your search."
+            : activeCategory === "All"
+              ? "Creative essentials for everyday inspiration."
+              : `Explore our ${activeCategoryLabel.toLowerCase()} collection.`}
         </p>
       </section>
 
       <section className="shop-products" aria-label="Shop products">
-        <div className="shop-toolbar">
+        <div className="shop-toolbar" data-reveal="fade">
           <label className="shop-search" htmlFor="shop-search-input">
             <FiSearch aria-hidden="true" />
             <input
@@ -395,7 +415,7 @@ function Shop() {
               </div>
             </div>
 
-            <div className="shop-filter-section">
+            <div className="shop-filter-section shop-category-filter-section">
               <h3>Categories</h3>
               <div className="shop-category-list">
                 <button
@@ -590,7 +610,7 @@ function Shop() {
             )}
           </aside>
 
-          <div className="shop-results">
+          <div className="shop-results" data-reveal>
             <div className="shop-results-heading">
               <p>
                 <strong>{filteredProducts.length}</strong>{" "}
@@ -609,19 +629,26 @@ function Shop() {
 
             <div className="shop-product-grid">
               {filteredProducts.length > 0 ? (
-                filteredProducts.map((product) => (
-                  <ProductCard
+                filteredProducts.map((product, index) => (
+                  <div
+                    className="shop-product-reveal"
                     key={product.id}
-                    name={product.name}
-                    price={product.price}
-                    regularPrice={product.regularPrice}
-                    salePrice={product.salePrice}
-                    saleStart={product.saleStart}
-                    saleEnd={product.saleEnd}
-                    image={product.image}
-                    hoverImage={product.hoverImage}
-                    link={product.link}
-                  />
+                    style={{ "--shop-card-delay": `${Math.min(index * 55, 330)}ms` }}
+                  >
+                    <ProductCard
+                      productId={product.id}
+                      totalSold={product.totalSold}
+                      name={product.name}
+                      price={product.price}
+                      regularPrice={product.regularPrice}
+                      salePrice={product.salePrice}
+                      saleStart={product.saleStart}
+                      saleEnd={product.saleEnd}
+                      image={product.image}
+                      hoverImage={product.hoverImage}
+                      link={product.link}
+                    />
+                  </div>
                 ))
               ) : (
                 <div className="shop-empty-state">
@@ -637,6 +664,7 @@ function Shop() {
           </div>
         </div>
       </section>
+      </div>
     </main>
   );
 }
