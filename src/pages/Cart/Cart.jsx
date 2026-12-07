@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
@@ -8,7 +9,22 @@ function formatPrice(value) {
 }
 
 function Cart() {
-  const { items, cartCount, subtotal, updateQuantity, removeFromCart, clearCart, isEmpty } = useCart();
+  const { items, cartCount, subtotal, updateQuantity, removeFromCart, clearCart, isEmpty, isLoading, error, isWooCommerceCart } = useCart();
+  const [actionError, setActionError] = useState("");
+  const [isWorking, setIsWorking] = useState(false);
+
+  const runCartAction = async (action) => {
+    setActionError("");
+    setIsWorking(true);
+    try {
+      await action();
+    } catch (requestError) {
+      setActionError(requestError.message || "Your bag could not be updated. Please try again.");
+    } finally {
+      setIsWorking(false);
+    }
+  };
+
   const hasUnavailableItems = items.some((item) => item.stockStatus === "out-of-stock");
 
   return (
@@ -19,7 +35,11 @@ function Cart() {
         <p>Your selected pieces, all in one place.</p>
       </header>
 
-      {isEmpty ? (
+      {(error || actionError) && <p className="cart-stock-warning" role="alert">{actionError || error.message}</p>}
+
+      {isLoading && isEmpty ? (
+        <section className="cart-empty"><h2>Loading your bag…</h2><p>Connecting to the store.</p></section>
+      ) : isEmpty ? (
         <section className="cart-empty" data-reveal>
           <span className="cart-empty-icon"><ShoppingBag size={29} /></span>
           <h2>Your bag is empty.</h2>
@@ -34,7 +54,7 @@ function Cart() {
                 <h2>Your items</h2>
                 <span>{cartCount} {cartCount === 1 ? "item" : "items"}</span>
               </div>
-              <button type="button" className="cart-clear-button" onClick={clearCart}>Clear bag</button>
+              <button type="button" className="cart-clear-button" onClick={() => runCartAction(clearCart)} disabled={isWorking}>Clear bag</button>
             </div>
 
             <div className="cart-item-list">
@@ -49,15 +69,15 @@ function Cart() {
                         <span className="cart-item-category">{item.category}</span>
                         <h3><Link to={item.link}>{item.name}</Link></h3>
                       </div>
-                      <button type="button" className="cart-remove-button" onClick={() => removeFromCart(item.id)} aria-label={`Remove ${item.name}`}>
+                      <button type="button" className="cart-remove-button" onClick={() => runCartAction(() => removeFromCart(item.id))} disabled={isWorking} aria-label={`Remove ${item.name}`}>
                         <Trash2 size={17} />
                       </button>
                     </div>
                     <div className="cart-item-bottom">
                       <div className="cart-quantity-control" aria-label={`Quantity for ${item.name}`}>
-                        <button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)} aria-label="Decrease quantity"><Minus size={14} /></button>
+                        <button type="button" onClick={() => runCartAction(() => updateQuantity(item.id, item.quantity - 1))} disabled={isWorking} aria-label="Decrease quantity"><Minus size={14} /></button>
                         <span>{item.quantity}</span>
-                        <button type="button" onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label="Increase quantity" disabled={item.stockStatus === "out-of-stock"}><Plus size={14} /></button>
+                        <button type="button" onClick={() => runCartAction(() => updateQuantity(item.id, item.quantity + 1))} aria-label="Increase quantity" disabled={item.stockStatus === "out-of-stock"}><Plus size={14} /></button>
                       </div>
                       <div className="cart-item-prices">
                         {item.pricing.isOnSale && <del>{formatPrice(item.pricing.regularPrice)}</del>}
@@ -102,7 +122,7 @@ function Cart() {
             ) : (
               <Link to="/checkout" className="cart-checkout-button">Continue to checkout <ArrowRight size={17} /></Link>
             )}
-            <div className="cart-security-note"><ShoppingBag size={15} /> Your bag is saved on this device.</div>
+            <div className="cart-security-note"><ShoppingBag size={15} /> {isWooCommerceCart ? "Your bag is synced with our store." : "Your bag is saved on this device."}</div>
           </aside>
         </div>
       )}
