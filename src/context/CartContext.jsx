@@ -70,6 +70,8 @@ export function CartProvider({ children }) {
     if (product.stockStatus === "out-of-stock") throw new Error("This product is currently out of stock.");
     const amount = Math.max(1, Math.floor(Number(quantity) || 1));
     if (useWooCart) {
+      // Ensure the initial GET has issued a Cart-Token before the first mutation.
+      if (!wooCart) setWooCart(await fetchWooCart());
       setWooCart(await addWooCartItem(product.id, amount));
       setError(null);
       return true;
@@ -80,7 +82,7 @@ export function CartProvider({ children }) {
       return current.map((entry) => String(entry.productId) === String(product.id) ? { ...entry, quantity: entry.quantity + amount } : entry);
     });
     return true;
-  }, [useWooCart]);
+  }, [useWooCart, wooCart]);
 
   const removeFromCart = useCallback(async (productId) => {
     if (!useWooCart) {
