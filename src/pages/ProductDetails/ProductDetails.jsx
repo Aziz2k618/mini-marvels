@@ -208,11 +208,10 @@ function ProductDetails() {
     extendedDescription || productSpecifications.length > 0
   );
 
-  const handleBuyNow = () => {
+  const handleBuyNow = async () => {
     try {
       setCartNotice("");
-      addToCart(product);
-      // The cart context updates first; checkout then reads the same shared cart.
+      await addToCart(product);
       navigate("/checkout");
     } catch (error) {
       setCartNotice(error.message || "This product could not be added.");
