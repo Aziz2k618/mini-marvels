@@ -77,7 +77,7 @@ function Cart() {
                       <div className="cart-quantity-control" aria-label={`Quantity for ${item.name}`}>
                         <button type="button" onClick={() => runCartAction(() => updateQuantity(item.id, item.quantity - 1))} disabled={isWorking} aria-label="Decrease quantity"><Minus size={14} /></button>
                         <span>{item.quantity}</span>
-                        <button type="button" onClick={() => runCartAction(() => updateQuantity(item.id, item.quantity + 1))} aria-label="Increase quantity" disabled={item.stockStatus === "out-of-stock"}><Plus size={14} /></button>
+                        <button type="button" onClick={() => runCartAction(() => updateQuantity(item.id, item.quantity + 1))} aria-label="Increase quantity" disabled={isWorking || item.stockStatus === "out-of-stock"}><Plus size={14} /></button>
                       </div>
                       <div className="cart-item-prices">
                         {item.pricing.isOnSale && <del>{formatPrice(item.pricing.regularPrice)}</del>}
@@ -122,7 +122,7 @@ function Cart() {
             ) : (
               <Link to="/checkout" className="cart-checkout-button">Continue to checkout <ArrowRight size={17} /></Link>
             )}
-            <div className="cart-security-note"><ShoppingBag size={15} /> {isWooCommerceCart ? "Your bag is synced with our store." : "Your bag is saved on this device."}</div>
+            <div className="cart-security-note"><ShoppingBag size={15} /> {isWooCommerceCart ? (error ? "Store connection needs attention." : "Your bag is synced with our store.") : "Your bag is saved on this device."}</div>
           </aside>
         </div>
       )}
