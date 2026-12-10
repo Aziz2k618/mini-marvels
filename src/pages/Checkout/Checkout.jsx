@@ -24,13 +24,15 @@ function formatPrice(value, minorUnit = 2) {
 }
 
 function getShippingOptions(cart) {
-  return (cart?.shipping_rates || []).flatMap((group) =>
-    (group.shipping_rates || []).map((rate) => ({
-      ...rate,
-      packageId: group.package_id,
-      packageName: group.name,
-    }))
-  );
+  return (cart?.shipping_rates || []).flatMap((group) => {
+    const rates = group.shipping_rates || [];
+    // Present one standard delivery choice per package. Prefer WooCommerce's
+    // selected rate; otherwise use the first rate configured for that zone.
+    const rate = rates.find((option) => option.selected) || rates[0];
+    return rate
+      ? [{ ...rate, packageId: group.package_id, packageName: group.name }]
+      : [];
+  });
 }
 
 function Checkout() {
