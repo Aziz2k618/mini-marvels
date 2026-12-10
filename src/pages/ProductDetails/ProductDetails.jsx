@@ -448,9 +448,8 @@ function ProductDetails() {
           </div>
 
           {cartNotice && (
-            <p className={`product-cart-notice${isOutOfStock ? " is-error" : ""}`} role="status">
+            <p className={`product-cart-notice${cartNotice.includes("could not") || isOutOfStock ? " is-error" : ""}`} role="status">
               {cartNotice}
-              {!isOutOfStock && <Link to="/cart">View bag</Link>}
             </p>
           )}
 
