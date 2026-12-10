@@ -2,6 +2,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   KeyRound,
+  LogOut,
   MapPin,
   Package,
   UserRound,
@@ -42,6 +43,13 @@ function MyAccount() {
       description: "Recover access if you have forgotten your password.",
       href: accountUrl ? `${accountUrl}lost-password/` : null,
       action: "Reset password",
+    },
+    {
+      icon: LogOut,
+      title: "Sign out",
+      description: "Securely end your customer account session on this device.",
+      href: accountUrl ? `${accountUrl}customer-logout/` : null,
+      action: "Sign out",
     },
   ];
 
