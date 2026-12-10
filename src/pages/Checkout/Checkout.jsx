@@ -226,7 +226,7 @@ function Checkout() {
                         checked={selectedRates[rate.packageId] === rate.rate_id}
                         onChange={() => setSelectedRates((current) => ({ ...current, [rate.packageId]: rate.rate_id }))}
                       />
-                      <span><strong>{rate.name}</strong><small>{rate.description || "Delivery option"}</small></span>
+                      <span><strong>Standard Delivery</strong><small>{rate.description || "Standard delivery to your address"}</small></span>
                       <b>{formatPrice(rate.price, rate.currency_minor_unit)}</b>
                     </label>
                   ))}
