@@ -34,7 +34,7 @@ function getShippingOptions(cart) {
 }
 
 function Checkout() {
-  const { items, isLoading, refreshCart, isWooCommerceCart } = useCart();
+  const { items, isLoading, refreshCart } = useCart();
   const [address, setAddress] = useState(EMPTY_ADDRESS);
   const [customerNote, setCustomerNote] = useState("");
   const [cart, setCart] = useState(null);
