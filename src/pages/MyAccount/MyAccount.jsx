@@ -4,7 +4,7 @@ import "./MyAccount.css";
 
 function MyAccount() {
   const storeUrl = import.meta.env.VITE_WOOCOMMERCE_URL?.trim();
-  const accountUrl = storeUrl ? `${storeUrl.replace(/\\/$/, "")}/my-account/` : null;
+  const accountUrl = storeUrl ? `${storeUrl.endsWith("/") ? storeUrl.slice(0, -1) : storeUrl}/my-account/` : null;
 
   return (
     <main className="my-account-page">
