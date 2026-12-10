@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { Search, Menu, X, ShoppingBag } from "lucide-react";
+import { Search, Menu, X, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useProducts } from "../../context/ProductContext";
 
@@ -150,6 +150,10 @@ function Navbar() {
           <Link to="/cart" className="navbar-cart-button" aria-label={`Shopping bag, ${cartCount} items`}>
             <ShoppingBag size={19} />
             {cartCount > 0 && <span className="navbar-cart-count">{cartCount > 99 ? "99+" : cartCount}</span>}
+          </Link>
+
+          <Link to="/my-account" className="navbar-cart-button" aria-label="My account">
+            <UserRound size={19} />
           </Link>
 
           <Link to="/contact" className="whatsapp-button">
