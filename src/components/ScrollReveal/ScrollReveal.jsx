@@ -6,18 +6,22 @@ function ScrollReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const elements = document.querySelectorAll("[data-reveal]");
-    if (!elements.length) return undefined;
-
     const prefersReducedMotion = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const revealImmediately = (element) => {
+      element.classList.add("is-revealed");
+    };
+
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-revealed"));
+      document.querySelectorAll("[data-reveal]").forEach(revealImmediately);
       return undefined;
     }
 
+    // Keep observing newly-rendered React content too (for example, the
+    // checkout confirmation that replaces the checkout form without a route change).
+    const observed = new WeakSet();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -26,21 +30,38 @@ function ScrollReveal() {
           observer.unobserve(entry.target);
         });
       },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -36px 0px",
-      }
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
     );
 
-    elements.forEach((element) => {
+    const observeElement = (element) => {
+      if (!(element instanceof Element) || !element.matches("[data-reveal]") || observed.has(element)) return;
+      observed.add(element);
       const delay = Number(element.dataset.revealDelay || 0);
       if (delay > 0) {
         element.style.setProperty("--reveal-delay", `${Math.min(delay, 420)}ms`);
       }
       observer.observe(element);
-    });
+    };
 
-    return () => observer.disconnect();
+    const observeTree = (node) => {
+      if (!(node instanceof Element)) return;
+      observeElement(node);
+      node.querySelectorAll("[data-reveal]").forEach(observeElement);
+    };
+
+    document.querySelectorAll("[data-reveal]").forEach(observeElement);
+
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach(observeTree);
+      });
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [pathname]);
 
   return null;
