@@ -33,7 +33,7 @@ const categories = [
     value: "Lunchboxes & Bottles",
     icon: FiCoffee,
   },
-  { label: "Art & Coloring", value: "Art & Coloring", icon: FiEdit3 },
+  { label: "Art & Crafts", value: "Art & Coloring", icon: FiEdit3 },
   { label: "Stationery", value: "Writing Essentials", icon: FiBookOpen },
   {
     label: "Desk Accessories",
