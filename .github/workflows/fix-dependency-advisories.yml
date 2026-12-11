@@ -1,0 +1,52 @@
+name: Fix compatible dependency advisories
+
+on:
+  push:
+    branches:
+      - feature/woocommerce-cart
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mini-marvels-compatible-dependency-fix
+  cancel-in-progress: true
+
+jobs:
+  patch-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install current dependencies
+        run: npm ci
+
+      - name: Apply compatible security fixes
+        run: npm audit fix --package-lock-only
+
+      - name: Verify updated dependency tree
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run lint
+          npm run build
+
+      - name: Commit dependency lockfile updates
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "No dependency lockfile changes were required."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: fix compatible dependency advisories"
+          git push
