@@ -15,24 +15,14 @@
 .footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   margin-bottom: 17px;
-  color: var(--white);
-  font-size: 20px;
-  font-weight: 600;
   text-decoration: none;
 }
-.footer-logo strong { font-weight: 850; }
-.footer-logo-mark {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--yellow);
-  color: var(--navy);
-  font-size: 20px;
-  font-weight: 850;
+.footer-logo-image {
+  display: block;
+  width: 142px;
+  height: 120px;
+  object-fit: contain;
 }
 .footer-brand > p {
   margin: 0;

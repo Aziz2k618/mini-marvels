@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import storeDetails from "../../data/storeDetails";
+import miniMarvelsLogo from "../../assets/Logo.png";
 import "./Footer.css";
 
 const categoryLinks = [
@@ -25,9 +26,12 @@ function Footer() {
     <footer className="footer" data-reveal="fade">
       <div className="footer-container">
         <div className="footer-brand">
-          <Link to="/" className="footer-logo">
-            <span className="footer-logo-mark">M</span>
-            <span>Mini <strong>Marvels</strong></span>
+          <Link to="/" className="footer-logo" aria-label="Mini Marvels home">
+            <img
+              className="footer-logo-image"
+              src={miniMarvelsLogo}
+              alt="Mini Marvels — Play, Create, Explore"
+            />
           </Link>
           <p>
             Creative stationery and little everyday essentials made
