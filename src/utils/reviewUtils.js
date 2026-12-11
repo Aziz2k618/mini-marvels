@@ -72,7 +72,7 @@ export function savePendingReviewSubmission(review) {
     pending = JSON.parse(window.localStorage.getItem(PENDING_REVIEWS_KEY) || "[]");
     if (!Array.isArray(pending)) pending = [];
   } catch {
-    pending = [];
+    // Keep the empty fallback initialized above when stored data is invalid.
   }
 
   const submission = {
