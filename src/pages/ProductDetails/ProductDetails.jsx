@@ -136,12 +136,8 @@ function ProductDetails() {
     );
 
     return [...sameCategory, ...otherProducts].slice(0, 4);
-  }, [product]);
+  }, [product, products]);
 
-  useEffect(() => {
-    setActiveImageIndex(0);
-    setIsImageViewerOpen(false);
-  }, [slug]);
 
   useEffect(() => {
     if (!isImageViewerOpen) return undefined;
