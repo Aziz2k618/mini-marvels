@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - feature/woocommerce-cart
-  pull_request:
-    branches:
-      - main
+
+concurrency:
+  group: mini-marvels-quality-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
