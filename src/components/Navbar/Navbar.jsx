@@ -79,16 +79,16 @@ function Navbar() {
           </Link>
 
           <Link
-            to="/shop?category=Art%20%26%20Coloring"
+            to="/shop?category=Art%20%26%20Crafts"
             className={
               location.pathname === "/shop" &&
-              activeCategory === "Art & Coloring"
+              (activeCategory === "Art & Coloring" || activeCategory === "Art & Crafts")
                 ? "active"
                 : ""
             }
             onClick={closeMenu}
           >
-            Art & Coloring
+            Art & Crafts
           </Link>
 
           <Link
