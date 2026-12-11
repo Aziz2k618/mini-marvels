@@ -60,6 +60,9 @@
   display: block;
   width: 68px;
   height: 58px;
+  padding: 2px 4px;
+  border-radius: 10px;
+  background: #fffdf8;
   object-fit: contain;
   flex: 0 0 auto;
 }
