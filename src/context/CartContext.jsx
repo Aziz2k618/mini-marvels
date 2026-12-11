@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import CartContext from "./CartContextValue";
 import { getProductPricing } from "../utils/productPricing";
-import { useProducts } from "./ProductContext";
+import { useProducts } from "./useProducts";
 import { isWooStoreConfigured } from "../services/wooStoreApi";
 import { addWooCartItem, clearWooCart, fetchWooCart, mapWooCart, removeWooCartItem, updateWooCartItem } from "../services/wooCartApi";
 
