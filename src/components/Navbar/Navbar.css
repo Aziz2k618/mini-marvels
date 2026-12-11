@@ -25,7 +25,7 @@
 }
 
 /* Subtle expansion on desktop hover */
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .navbar:hover {
     transform: scale(1.012);
     box-shadow: 0 8px 24px rgba(23, 50, 77, 0.12);
@@ -463,7 +463,7 @@
    MOBILE
 ========================= */
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .navbar {
     width: 94%;
   }
@@ -639,7 +639,7 @@
   }
 }
 
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .navbar:hover {
     transform: scale(1.012);
     box-shadow: 0 8px 24px rgba(23, 50, 77, 0.12);
