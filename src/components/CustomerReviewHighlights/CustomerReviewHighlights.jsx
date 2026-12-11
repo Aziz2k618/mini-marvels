@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { getFeaturedReviews } from "../../utils/reviewUtils";
-import { useProducts } from "../../context/ProductContext";
+import { useProducts } from "../../context/useProducts";
 import ReviewStars from "../ReviewStars/ReviewStars";
 import "./CustomerReviewHighlights.css";
 

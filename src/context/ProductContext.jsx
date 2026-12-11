@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import ProductContext from "./ProductContextValue";
 import fallbackProducts from "../data/products";
 import { fetchStoreProducts, isWooStoreConfigured } from "../services/wooStoreApi";
 
-const ProductContext = createContext(null);
 
 export function ProductProvider({ children }) {
   const [products, setProducts] = useState(fallbackProducts);
@@ -29,8 +29,28 @@ export function ProductProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    refreshProducts();
-  }, [refreshProducts]);
+    if (!isWooStoreConfigured()) return undefined;
+
+    let isActive = true;
+    fetchStoreProducts()
+      .then((storeProducts) => {
+        if (!isActive) return;
+        if (storeProducts) setProducts(storeProducts);
+        setError(null);
+      })
+      .catch((requestError) => {
+        if (!isActive) return;
+        setError(requestError);
+        setProducts(fallbackProducts);
+      })
+      .finally(() => {
+        if (isActive) setIsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const value = useMemo(
     () => ({ products, isLoading, error, isLive: isWooStoreConfigured() && !error, refreshProducts }),
@@ -40,8 +60,3 @@ export function ProductProvider({ children }) {
   return <ProductContext.Provider value={value}>{children}</ProductContext.Provider>;
 }
 
-export function useProducts() {
-  const context = useContext(ProductContext);
-  if (!context) throw new Error("useProducts must be used inside ProductProvider.");
-  return context;
-}

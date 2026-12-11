@@ -1,9 +1,10 @@
 
 import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { Search, Menu, X, ShoppingBag } from "lucide-react";
-import { useCart } from "../../context/CartContext";
-import { useProducts } from "../../context/ProductContext";
+import { Search, Menu, X, ShoppingBag, UserRound } from "lucide-react";
+import { useCart } from "../../context/useCart";
+import { useProducts } from "../../context/useProducts";
+import miniMarvelsLogo from "../../assets/Logo.png";
 
 import "./Navbar.css";
 
@@ -44,12 +45,12 @@ function Navbar() {
       <div className="navbar-container">
 
         {/* Logo */}
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="logo-mark">M</span>
-
-          <span className="logo-text">
-            Mini <strong>Marvels</strong>
-          </span>
+        <Link to="/" className="navbar-logo" onClick={closeMenu} aria-label="Mini Marvels home">
+          <img
+            className="navbar-logo-image"
+            src={miniMarvelsLogo}
+            alt="Mini Marvels — Play, Create, Explore"
+          />
         </Link>
 
         {/* Navigation */}
@@ -79,16 +80,16 @@ function Navbar() {
           </Link>
 
           <Link
-            to="/shop?category=Art%20%26%20Coloring"
+            to="/shop?category=Art%20%26%20Crafts"
             className={
               location.pathname === "/shop" &&
-              activeCategory === "Art & Coloring"
+              (activeCategory === "Art & Coloring" || activeCategory === "Art & Crafts")
                 ? "active"
                 : ""
             }
             onClick={closeMenu}
           >
-            Art & Coloring
+            Art & Crafts
           </Link>
 
           <Link
@@ -150,6 +151,10 @@ function Navbar() {
           <Link to="/cart" className="navbar-cart-button" aria-label={`Shopping bag, ${cartCount} items`}>
             <ShoppingBag size={19} />
             {cartCount > 0 && <span className="navbar-cart-count">{cartCount > 99 ? "99+" : cartCount}</span>}
+          </Link>
+
+          <Link to="/my-account" className="navbar-cart-button" aria-label="My account">
+            <UserRound size={19} />
           </Link>
 
           <Link to="/contact" className="whatsapp-button">

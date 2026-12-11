@@ -21,8 +21,8 @@ import { getProductPricing } from "../../utils/productPricing";
 import { getProductReviewSummary } from "../../utils/reviewUtils";
 import ReviewStars from "../../components/ReviewStars/ReviewStars";
 import ProductReviews from "../../components/ProductReviews/ProductReviews";
-import { useCart } from "../../context/CartContext";
-import { useProducts } from "../../context/ProductContext";
+import { useCart } from "../../context/useCart";
+import { useProducts } from "../../context/useProducts";
 import "./ProductDetails.css";
 
 // Maximum gallery size includes the primary product image.
@@ -103,6 +103,7 @@ function ProductDetails() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
   const [cartNotice, setCartNotice] = useState("");
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const { addToCart } = useCart();
 
   const galleryImages = useMemo(() => getProductGallery(product), [product]);
@@ -135,12 +136,8 @@ function ProductDetails() {
     );
 
     return [...sameCategory, ...otherProducts].slice(0, 4);
-  }, [product]);
+  }, [product, products]);
 
-  useEffect(() => {
-    setActiveImageIndex(0);
-    setIsImageViewerOpen(false);
-  }, [slug]);
 
   useEffect(() => {
     if (!isImageViewerOpen) return undefined;
@@ -208,11 +205,23 @@ function ProductDetails() {
     extendedDescription || productSpecifications.length > 0
   );
 
-  const handleBuyNow = () => {
+  const handleAddToCart = async () => {
     try {
       setCartNotice("");
-      addToCart(product);
-      // The cart context updates first; checkout then reads the same shared cart.
+      setIsAddingToCart(true);
+      await addToCart(product);
+      setCartNotice(`${product.name} has been added to your bag.`);
+    } catch (error) {
+      setCartNotice(error.message || "This product could not be added.");
+    } finally {
+      setIsAddingToCart(false);
+    }
+  };
+
+  const handleBuyNow = async () => {
+    try {
+      setCartNotice("");
+      await addToCart(product);
       navigate("/checkout");
     } catch (error) {
       setCartNotice(error.message || "This product could not be added.");
@@ -423,16 +432,20 @@ function ProductDetails() {
               <span>{isOutOfStock ? "Out of Stock" : "Buy Now"}</span>
             </button>
 
-            <Link to="/cart" className="product-add-to-cart">
+            <button
+              type="button"
+              className="product-add-to-cart"
+              onClick={handleAddToCart}
+              disabled={isOutOfStock || isAddingToCart}
+            >
               <ShoppingCart size={18} />
-              <span>View Bag</span>
-            </Link>
+              <span>{isAddingToCart ? "Adding…" : "Add to Cart"}</span>
+            </button>
           </div>
 
           {cartNotice && (
-            <p className={`product-cart-notice${isOutOfStock ? " is-error" : ""}`} role="status">
+            <p className={`product-cart-notice${cartNotice.includes("could not") || isOutOfStock ? " is-error" : ""}`} role="status">
               {cartNotice}
-              {!isOutOfStock && <Link to="/cart">View bag</Link>}
             </p>
           )}
 

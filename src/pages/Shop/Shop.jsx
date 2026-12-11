@@ -20,7 +20,7 @@ import "./Shop.css";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import EmptyState from "../../components/EmptyState/EmptyState";
 import { getProductPricing } from "../../utils/productPricing";
-import { useProducts } from "../../context/ProductContext";
+import { useProducts } from "../../context/useProducts";
 import useMmScrollParallax from "../../hooks/useMmScrollParallax";
 
 // Sidebar labels map to the canonical category values stored in products.js.
@@ -33,7 +33,7 @@ const categories = [
     value: "Lunchboxes & Bottles",
     icon: FiCoffee,
   },
-  { label: "Art & Coloring", value: "Art & Coloring", icon: FiEdit3 },
+  { label: "Art & Crafts", value: "Art & Coloring", icon: FiEdit3 },
   { label: "Stationery", value: "Writing Essentials", icon: FiBookOpen },
   {
     label: "Desk Accessories",

@@ -25,7 +25,7 @@
 }
 
 /* Subtle expansion on desktop hover */
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .navbar:hover {
     transform: scale(1.012);
     box-shadow: 0 8px 24px rgba(23, 50, 77, 0.12);
@@ -35,7 +35,7 @@
 .navbar-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 32px;
+  padding: 9px 32px;
 
   display: flex;
   align-items: center;
@@ -56,32 +56,15 @@
   text-decoration: none;
 }
 
-.logo-mark {
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background-color: var(--yellow);
-  color: var(--navy);
-
-  border-radius: 12px;
-
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.logo-text {
-  color: var(--yellow);
-  font-size: 19px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.logo-text strong {
-  font-weight: 800;
+.navbar-logo-image {
+  display: block;
+  width: 68px;
+  height: 58px;
+  padding: 2px 4px;
+  border-radius: 10px;
+  background: #fffdf8;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 
@@ -453,8 +436,9 @@
     font-size: 11px;
   }
 
-  .logo-text {
-    font-size: 17px;
+  .navbar-logo-image {
+    width: 64px;
+    height: 54px;
   }
 }
 
@@ -463,13 +447,13 @@
    MOBILE
 ========================= */
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .navbar {
     width: 94%;
   }
 
   .navbar-container {
-    padding: 14px 20px;
+    padding: 8px 20px;
   }
 
   .navbar-actions {
@@ -570,13 +554,9 @@
 
   /* Logo */
 
-  .logo-text {
-    font-size: 17px;
-  }
-
-  .logo-mark {
-    width: 36px;
-    height: 36px;
+  .navbar-logo-image {
+    width: 60px;
+    height: 50px;
   }
 
   /* Search */
@@ -601,18 +581,13 @@
   }
 
   .navbar-container {
-    padding: 12px 14px;
+    padding: 7px 14px;
     gap: 10px;
   }
 
-  .logo-text {
-    font-size: 15px;
-  }
-
-  .logo-mark {
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
+  .navbar-logo-image {
+    width: 54px;
+    height: 46px;
   }
 
   .navbar-actions {
@@ -639,7 +614,7 @@
   }
 }
 
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .navbar:hover {
     transform: scale(1.012);
     box-shadow: 0 8px 24px rgba(23, 50, 77, 0.12);

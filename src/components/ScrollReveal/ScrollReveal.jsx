@@ -1,46 +1,44 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-/** Adds a restrained entrance as marked sections enter the viewport. */
+/**
+ * Keep route content visible even when returning from an external WooCommerce
+ * page or restoring the tab from the browser back/forward cache. The old
+ * observer-only approach could leave newly restored sections at opacity: 0.
+ */
 function ScrollReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const elements = document.querySelectorAll("[data-reveal]");
-    if (!elements.length) return undefined;
+    const revealTree = (node) => {
+      if (!(node instanceof Element)) return;
+      if (node.matches("[data-reveal]")) node.classList.add("is-revealed");
+      node.querySelectorAll("[data-reveal]").forEach((element) => {
+        element.classList.add("is-revealed");
+      });
+    };
 
-    const prefersReducedMotion = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-revealed"));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -36px 0px",
-      }
-    );
-
-    elements.forEach((element) => {
-      const delay = Number(element.dataset.revealDelay || 0);
-      if (delay > 0) {
-        element.style.setProperty("--reveal-delay", `${Math.min(delay, 420)}ms`);
-      }
-      observer.observe(element);
+    document.querySelectorAll("[data-reveal]").forEach((element) => {
+      element.classList.add("is-revealed");
     });
 
-    return () => observer.disconnect();
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach(revealTree));
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    // Browser back/forward cache can restore a page without a React remount.
+    const handlePageShow = () => {
+      document.querySelectorAll("[data-reveal]").forEach((element) => {
+        element.classList.add("is-revealed");
+      });
+    };
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => {
+      mutations.disconnect();
+      window.removeEventListener("pageshow", handlePageShow);
+    };
   }, [pathname]);
 
   return null;
