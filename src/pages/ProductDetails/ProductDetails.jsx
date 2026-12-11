@@ -21,8 +21,8 @@ import { getProductPricing } from "../../utils/productPricing";
 import { getProductReviewSummary } from "../../utils/reviewUtils";
 import ReviewStars from "../../components/ReviewStars/ReviewStars";
 import ProductReviews from "../../components/ProductReviews/ProductReviews";
-import { useCart } from "../../context/CartContext";
-import { useProducts } from "../../context/ProductContext";
+import { useCart } from "../../context/useCart";
+import { useProducts } from "../../context/useProducts";
 import "./ProductDetails.css";
 
 // Maximum gallery size includes the primary product image.
