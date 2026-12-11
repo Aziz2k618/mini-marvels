@@ -1,11 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import CartContext from "./CartContextValue";
 import { getProductPricing } from "../utils/productPricing";
 import { useProducts } from "./ProductContext";
 import { isWooStoreConfigured } from "../services/wooStoreApi";
 import { addWooCartItem, clearWooCart, fetchWooCart, mapWooCart, removeWooCartItem, updateWooCartItem } from "../services/wooCartApi";
 
 const CART_STORAGE_KEY = "mini-marvels-cart-v1";
-const CartContext = createContext(null);
 
 function readStoredCart() {
   if (typeof window === "undefined") return [];
@@ -45,7 +45,27 @@ export function CartProvider({ children }) {
     }
   }, [useWooCart]);
 
-  useEffect(() => { refreshCart(); }, [refreshCart]);
+  useEffect(() => {
+    if (!useWooCart) return undefined;
+
+    let isActive = true;
+    fetchWooCart()
+      .then((nextCart) => {
+        if (!isActive) return;
+        setWooCart(nextCart);
+        setError(null);
+      })
+      .catch((requestError) => {
+        if (isActive) setError(requestError);
+      })
+      .finally(() => {
+        if (isActive) setIsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [useWooCart]);
 
   useEffect(() => {
     if (useWooCart) return;
@@ -122,8 +142,3 @@ export function CartProvider({ children }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
-export function useCart() {
-  const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used inside CartProvider.");
-  return context;
-}
