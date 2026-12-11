@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Search, Menu, X, ShoppingBag, UserRound } from "lucide-react";
-import { useCart } from "../../context/CartContext";
-import { useProducts } from "../../context/ProductContext";
+import { useCart } from "../../context/useCart";
+import { useProducts } from "../../context/useProducts";
 
 import "./Navbar.css";
 
