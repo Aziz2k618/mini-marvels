@@ -15,17 +15,23 @@
 .footer-logo {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
   margin-bottom: 17px;
   text-decoration: none;
 }
 .footer-logo-image {
   display: block;
-  width: 142px;
-  height: 120px;
-  padding: 4px 6px;
-  border-radius: 12px;
-  background: #fffdf8;
+  width: 66px;
+  height: 62px;
   object-fit: contain;
+}
+.footer-logo-name {
+  color: var(--white);
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
 }
 .footer-brand > p {
   margin: 0;

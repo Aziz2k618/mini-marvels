@@ -49,8 +49,10 @@ function Navbar() {
           <img
             className="navbar-logo-image"
             src={miniMarvelsLogo}
-            alt="Mini Marvels — Play, Create, Explore"
+            alt=""
+            aria-hidden="true"
           />
+          <span className="navbar-logo-name">Mini Marvels</span>
         </Link>
 
         {/* Navigation */}

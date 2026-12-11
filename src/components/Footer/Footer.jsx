@@ -30,8 +30,10 @@ function Footer() {
             <img
               className="footer-logo-image"
               src={miniMarvelsLogo}
-              alt="Mini Marvels — Play, Create, Explore"
+              alt=""
+              aria-hidden="true"
             />
+            <span className="footer-logo-name">Mini Marvels</span>
           </Link>
           <p>
             Creative stationery and little everyday essentials made
