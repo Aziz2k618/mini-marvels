@@ -15,7 +15,7 @@ const categoryLinks = [
   ["Bags", "/shop?category=Bags"],
   ["Pouches", "/shop?category=Pouches"],
   ["Lunchboxes & Bottles", "/shop?category=Lunchboxes%20%26%20Bottles"],
-  ["Art & Coloring", "/shop?category=Art%20%26%20Coloring"],
+  ["Art & Crafts", "/shop?category=Art%20%26%20Crafts"],
   ["Stationery", "/shop?category=Writing%20Essentials"],
   ["Desk Accessories", "/shop?category=Desk%20Accessories"],
 ];
